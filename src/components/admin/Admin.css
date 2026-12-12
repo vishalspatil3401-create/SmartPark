@@ -1,0 +1,602 @@
+/* ─── Cyber Admin Portal & Dashboard ─────────────────────────── */
+.admin-dashboard {
+  min-height: calc(100vh - var(--navbar-height));
+  background: var(--bg-dark-obsidian);
+  padding-bottom: var(--spacing-80);
+}
+
+/* Header Strip */
+.dashboard-strip {
+  background: rgba(17, 24, 39, 0.6);
+  border-bottom: 1px solid var(--glass-border);
+  padding: var(--spacing-40) 0;
+  margin-bottom: var(--spacing-32);
+}
+
+.dashboard-strip-inner {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-24);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-24);
+}
+
+.dashboard-title {
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--spacing-4);
+}
+
+.dashboard-subtitle {
+  font-size: 13px;
+  color: var(--emerald-light);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Dashboard Content Area */
+.dashboard-content {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-24);
+}
+
+/* Admin Parking Cards Grid */
+.parking-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+  gap: var(--spacing-20);
+}
+
+.admin-parking-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  padding: var(--spacing-24);
+  transition: all var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.admin-parking-card:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 15px 35px -10px rgba(16, 185, 129, 0.2);
+}
+
+.apc-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-16);
+  margin-bottom: var(--spacing-16);
+}
+
+.apc-info h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-4);
+}
+
+.apc-location {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.apc-stats {
+  display: flex;
+  gap: var(--spacing-32);
+  margin-bottom: var(--spacing-20);
+  padding: var(--spacing-16) 0;
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.apc-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.apc-stat-value {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.apc-stat-value.available { color: var(--emerald-light); }
+.apc-stat-value.occupied  { color: var(--rose-danger); }
+.apc-stat-value.reserved  { color: var(--amber-warning); }
+
+.apc-stat-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.apc-price {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  margin-bottom: var(--spacing-16);
+}
+
+.apc-actions {
+  display: flex;
+  gap: var(--spacing-12);
+  flex-wrap: wrap;
+}
+
+/* ─── Parking Form ───────────────────────────────────────────── */
+.parking-form-page {
+  min-height: calc(100vh - var(--navbar-height));
+  background: var(--bg-dark-obsidian);
+  padding-bottom: var(--spacing-80);
+}
+
+.pf-header-strip {
+  background: rgba(17, 24, 39, 0.6);
+  border-bottom: 1px solid var(--glass-border);
+  padding: var(--spacing-32) 0;
+  margin-bottom: var(--spacing-32);
+}
+
+.pf-header-inner {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-24);
+}
+
+.pf-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--emerald-light);
+  text-decoration: none;
+  margin-bottom: var(--spacing-16);
+  font-weight: 700;
+  transition: all var(--transition-fast);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.pf-back:hover { color: var(--emerald-glow); }
+
+.pf-title {
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.pf-body {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-24);
+}
+
+.pf-section {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  padding: var(--spacing-24);
+  margin-bottom: var(--spacing-24);
+}
+
+.pf-section-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--emerald-light);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--spacing-20);
+}
+
+.pf-actions {
+  display: flex;
+  gap: var(--spacing-12);
+  padding-top: var(--spacing-8);
+}
+
+/* ─── Canvas Slot Drawer & Slot Manager ───────────────────────── */
+.slot-drawer-page,
+.slot-manager-page,
+.booking-history-page {
+  min-height: calc(100vh - var(--navbar-height));
+  background: var(--bg-dark-obsidian);
+  padding-bottom: var(--spacing-80);
+}
+
+.sd-header,
+.sm-header,
+.bh-header-strip {
+  background: rgba(17, 24, 39, 0.6);
+  border-bottom: 1px solid var(--glass-border);
+  padding: var(--spacing-32) 0;
+  margin-bottom: var(--spacing-32);
+}
+
+.sd-header-inner,
+.sm-header-inner,
+.bh-header-inner {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-24);
+}
+
+.sd-title,
+.sm-title,
+.bh-title {
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-4);
+}
+
+.drawer-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: var(--spacing-24);
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-24);
+}
+
+.canvas-section {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  padding: var(--spacing-24);
+}
+
+.drawing-canvas {
+  display: block;
+  max-width: 100%;
+  background: #000000;
+  border: 2px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  cursor: crosshair;
+}
+
+.drawing-canvas.drawing-mode {
+  border-color: var(--emerald-glow);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+.slots-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  padding: var(--spacing-24);
+}
+
+.slots-panel-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--emerald-light);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--spacing-16);
+}
+
+/* Manager Slots Grid */
+.manager-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: var(--spacing-16);
+  margin-bottom: var(--spacing-24);
+}
+
+.manager-slot-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-16) var(--spacing-20);
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.manager-slot-card.empty {
+  border-color: rgba(16, 185, 129, 0.3);
+  background: linear-gradient(160deg, rgba(16, 185, 129, 0.08), rgba(17, 24, 39, 0.75));
+}
+
+.manager-slot-card.occupied {
+  border-color: rgba(239, 68, 68, 0.35);
+  background: linear-gradient(160deg, rgba(239, 68, 68, 0.09), rgba(17, 24, 39, 0.75));
+}
+
+.manager-slot-card.reserved {
+  border-color: rgba(245, 158, 11, 0.35);
+  background: linear-gradient(160deg, rgba(245, 158, 11, 0.09), rgba(17, 24, 39, 0.75));
+}
+
+.manager-slot-card:hover {
+  border-color: var(--glass-border-hover);
+  transform: translateY(-2px);
+}
+
+.msc-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.msc-status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.msc-status-indicator.empty { background: var(--emerald-glow); box-shadow: 0 0 8px var(--emerald-glow); }
+.msc-status-indicator.occupied { background: var(--rose-danger); box-shadow: 0 0 8px var(--rose-danger); }
+.msc-status-indicator.reserved { background: var(--amber-warning); box-shadow: 0 0 8px var(--amber-warning); }
+
+.msc-number {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-right: auto;
+}
+
+.msc-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.msc-actions .btn {
+  flex: 1;
+}
+
+.slot-delete-icon-btn {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  color: #FCA5A5;
+  border-radius: 8px;
+  padding: 7px 10px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all var(--transition-fast);
+}
+.slot-delete-icon-btn:hover {
+  background: rgba(239, 68, 68, 0.28);
+  border-color: var(--rose-danger);
+}
+
+/* Quick Manual Slot Adder Card */
+.quick-slot-builder {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  padding: var(--spacing-24);
+  margin-bottom: var(--spacing-24);
+}
+
+.qsb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: var(--spacing-16);
+}
+
+.qsb-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.qsb-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.qsb-forms {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--spacing-20);
+}
+
+.qsb-box {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-16);
+}
+
+.qsb-box-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--emerald-light);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.qsb-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.qsb-row .form-input {
+  flex: 1;
+  min-width: 90px;
+}
+
+.admin-image-preview {
+  margin-top: var(--spacing-16);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  max-width: 320px;
+}
+.admin-image-preview img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Location Picker Map Card */
+.location-picker-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.lp-search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.lp-search-row .form-input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.lp-presets {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.lp-presets-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.lp-preset-chip {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.lp-preset-chip:hover {
+  border-color: var(--emerald-glow);
+  color: var(--emerald-light);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.lp-preset-chip.active {
+  background: linear-gradient(135deg, var(--emerald-glow), #059669);
+  border-color: transparent;
+  color: #000000;
+  font-weight: 700;
+}
+
+.lp-map-box {
+  width: 100%;
+  height: 280px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  overflow: hidden;
+  background: #111827;
+  z-index: 1;
+}
+
+.lp-map-box.leaflet-container {
+  background: #111827;
+  background-image:
+    linear-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.lp-map-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+.lp-status-msg {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  color: var(--emerald-light);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Booking History Summary & Table */
+.bh-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--spacing-16);
+  margin-bottom: var(--spacing-24);
+}
+
+.bh-summary-item {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-20);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bh-summary-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--emerald-light);
+}
+
+.bh-summary-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.bh-table-wrapper {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  padding: var(--spacing-16);
+  overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+  .drawer-layout { grid-template-columns: 1fr; }
+  .qsb-forms { grid-template-columns: 1fr; }
+  .parking-grid { grid-template-columns: 1fr; }
+  .dashboard-strip-inner { flex-direction: column; align-items: flex-start; }
+}

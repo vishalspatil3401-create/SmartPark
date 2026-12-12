@@ -1,0 +1,16 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-dark-obsidian);
+}
+
+.app-content {
+  flex: 1;
+  padding-top: var(--navbar-height);
+  background: transparent;
+}
+
+.app-content.no-nav {
+  padding-top: 0;
+}

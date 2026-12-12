@@ -1,0 +1,10 @@
+﻿flask>=3.0.0
+flask-cors>=4.0.0
+# OpenCV DNN replaces PyTorch and ONNX Runtime entirely.
+# Works on all CPUs (tested on Intel i5-5300U Broadwell, 2014).
+# PyTorch (2.6+) and onnxruntime (1.27+) both fail with WinError 1114
+# DLL init errors on older hardware without AVX-512 support.
+opencv-python-headless>=4.8.0
+Pillow>=10.0.0
+numpy>=1.24.0
+requests>=2.31.0

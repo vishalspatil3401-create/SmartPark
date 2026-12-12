@@ -1,0 +1,37 @@
+{
+  "name": "smartpark",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "start-all": "concurrently \"vite --host\" \"cd server-python && python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload\" \"python python-yolo/app.py\"",
+    "frontend": "vite --host",
+    "backend-python": "cd server-python && python -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload",
+    "yolo": "python python-yolo/app.py",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "leaflet": "^1.9.4",
+    "qrcode.react": "^4.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-leaflet": "^4.2.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.17.0",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "eslint-plugin-react-refresh": "^0.4.16",
+    "globals": "^15.14.0",
+    "vite": "^5.4.11"
+  }
+}
